@@ -2,7 +2,7 @@
 
 A production-grade system for predicting obesity risk using Machine Learning (RF/XGBoost + SHAP) and generating personalized health plans using LLMs (Groq).
 
-## 📂 Project Structure
+## Project Structure
 
 - **`backend/`**: FastAPI application (ML inference, Rule Engine, LLM Integration).
 - **`frontend/`**: React + TailwindCSS application.
@@ -11,7 +11,7 @@ A production-grade system for predicting obesity risk using Machine Learning (RF
 - **`scripts/`**: ML training pipeline.
 - **`docker-compose.yml`**: Orchestration for Backend and Database.
 
-## 🚀 Setup & Installation
+## Setup & Installation
 
 ### Prerequisites
 - Docker & Docker Compose
@@ -50,11 +50,11 @@ npm run dev
 ```
 Access the web app at `http://localhost:5173`.
 
-## 🛡️ Architecture Highlights
+## Architecture Highlights
 - **Hybrid System**: Deterministic Rules (Safety) + ML (Risk) + LLM (Personalization).
 - **Explainability**: SHAP values explain *why* a risk class was predicted.
 - **Safety**: Rule engine overrides LLM suggestions (e.g., blocking high-impact workouts for high BMI).
 - **Stack**: FastAPI, PostgreSQL, React, Tailwind, Scikit-Learn/XGBoost, Groq.
 
-## ⚠️ Disclaimer
+## Disclaimer
 This system is for educational/academic purposes only. It is **not** a medical device.
