@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=obesity_db
+    ports:
+      - "5432:5432"
+    networks:
+      - backend-network
+
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend:/app
+      - ./models:/models
+
+    environment:
+      - DATABASE_URL=postgresql://user:password@db/obesity_db
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - backend-network
+
+volumes:
+  postgres_data:
+
+
+networks:
+  backend-network:
+    driver: bridge
